@@ -1,0 +1,28 @@
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+
+# IDE generated files
+.vs/
+.vscode/*
+!.vscode/settings.json
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+
+# Build output
+[Bb]uild/
+[Bb]uilds/
+*.apk
+*.aab
+*.app
+*.exe
+*.pdb
+
+# OS generated files
+.DS_Store
+Thumbs.db

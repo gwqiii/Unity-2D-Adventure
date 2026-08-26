@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13b75c95f34a00d4e8c04f76b73312e6, type: 3}
+  m_Name: Waterfall Left
+  m_EditorClassIdentifier: 
+  m_AnimatedSprites:
+  - {fileID: 1782667894, guid: 957cdd32df1dd7d4493fd84b80496fda, type: 3}
+  - {fileID: 162276840, guid: 957cdd32df1dd7d4493fd84b80496fda, type: 3}
+  - {fileID: -2100713759, guid: 957cdd32df1dd7d4493fd84b80496fda, type: 3}
+  - {fileID: 1226415037, guid: 957cdd32df1dd7d4493fd84b80496fda, type: 3}
+  m_MinSpeed: 7
+  m_MaxSpeed: 7
+  m_AnimationStartTime: 0
+  m_AnimationStartFrame: 0
+  m_TileColliderType: 0
+  m_TileAnimationFlags: 0
