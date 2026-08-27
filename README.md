@@ -2,6 +2,14 @@
 
 一个使用 Unity 和 C# 开发的 2D 横版动作冒险游戏 Demo，作为个人游戏客户端开发项目完成。
 
+## 项目入口
+
+- [观看游戏演示视频（Bilibili）](https://www.bilibili.com/video/BV1Rw4o6HEBc/)
+- [下载 Windows 可运行包（GitHub Release）](https://github.com/gwqiii/Unity-2D-Adventure/releases/tag/v1.0.0)
+- [查看 Unity 项目源码](https://github.com/gwqiii/Unity-2D-Adventure)
+
+下载可运行包后，解压完整压缩包，再运行其中的 `2DAdventure.exe`。源码和可运行包分别用于查看实现和直接体验游戏。
+
 ## 项目简介
 
 玩家可以在 Forest、Cave 等场景中探索，完成移动、跳跃、攻击、敌人战斗、物品交互、场景传送和本地存档等操作。项目从空 Unity 工程开始搭建，玩法整合、场景配置、系统扩展和调试由本人独立完成。
@@ -66,6 +74,8 @@ TeleportPoint --SceneLoadEventSO--> SceneLoader
 2. 打开 `Assets/Scenes/Initialization.unity`。
 3. 点击 Play 运行，或者在 Unity 中重新构建 Windows Standalone 包。
 
+也可以直接从 [GitHub Release](https://github.com/gwqiii/Unity-2D-Adventure/releases/tag/v1.0.0) 下载 Windows 可运行包，无需安装 Unity。
+
 项目仓库没有上传 Unity 自动生成的 `Library`、`Temp`、`Logs`、`UserSettings` 和构建缓存；首次打开项目时，Unity 会根据 `Packages` 和项目设置重新生成这些文件。
 
 ## 操作方式
@@ -79,6 +89,10 @@ TeleportPoint --SceneLoadEventSO--> SceneLoader
 ## 第三方资源
 
 项目使用了第三方像素素材、音频、DOTween 和 Unity Package 资源。对应资源目录中的原始授权或说明文件已保留。游戏玩法代码、系统整合、场景搭建和项目配置为本项目内容。
+
+## 其他作品
+
+我还参加过腾讯光子工作室群《VALORANT》AIGC 创作训练营，完成作品《当你拥有一个硬核奶妈》，并获得潜力奖。作品视频：[抖音](https://v.douyin.com/pX6WkPrrYMU/)。该作品与本 Unity 游戏项目相互独立。
 
 ## 后续改进方向
 
