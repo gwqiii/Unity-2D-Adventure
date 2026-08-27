@@ -1,70 +1,87 @@
 # 2DAdventure
 
-Unity 2D action-adventure game developed independently as a personal client-side development project.
+一个使用 Unity 和 C# 开发的 2D 横版动作冒险游戏 Demo，作为个人游戏客户端开发项目完成。
 
-## Project overview
+## 项目简介
 
-The game contains a main menu, Forest and Cave locations, character movement and combat, enemy AI, interactable objects, save points, persistent chests, scene transitions, audio settings and mobile input support.
+玩家可以在 Forest、Cave 等场景中探索，完成移动、跳跃、攻击、敌人战斗、物品交互、场景传送和本地存档等操作。项目从空 Unity 工程开始搭建，玩法整合、场景配置、系统扩展和调试由本人独立完成。
 
-The project was developed with Unity 2022.3.62f3 and C#.
+项目开发过程中参考了公开教程和 Unity 官方文档，相关技术方案经过理解后结合项目需求进行了调整和整合。
 
-## Key systems
+## 主要功能
 
-- Player controller: movement, jumping, attack state, damage reaction and death flow.
-- Combat: trigger-based hitboxes with per-target damage cooldown to avoid repeated damage in a single contact.
-- Enemy AI: patrol and chase states implemented with a lightweight state machine.
-- Event communication: ScriptableObject event channels decouple scene loading, UI, audio and character state changes.
-- Scene management: Addressables and additive scene loading are used for menu/location transitions, fade effects and spawn positions.
-- Save system: `ISaveable` registration, stable object IDs and JSON persistence for scene, position, health, power and interactable state.
-- Input: Unity Input System with keyboard, gamepad and mobile controls.
-- Camera: Cinemachine Confiner2D for location bounds and impulse-based camera shake.
+- 玩家移动、跳跃、攻击、受伤、死亡和能量消耗
+- 野猪巡逻与追击、蜗牛受击缩壳等敌人行为
+- Forest、Cave 等场景探索与场景传送
+- 宝箱、存档点、传送点和终点交互
+- 血量与能量 UI、暂停面板、音频设置和淡入淡出效果
+- 本地存档与读档，保存场景、位置、血量、能量和交互物状态
+- 键盘、手柄及移动端输入支持
+- Cinemachine 相机跟随、场景边界限制和相机震动效果
 
-## Architecture flow
+## 技术实现
+
+- Unity 2022.3.62f3 / C#
+- Unity Input System：使用 Gameplay 和 UI Action Map 管理输入
+- Rigidbody2D、Physics2D、Animator 和 Tilemap
+- ScriptableObject 事件通道：解耦场景加载、UI、音频和角色状态通信
+- Addressables 与 Additive Scene：实现异步场景加载和场景切换
+- `ISaveable + DataManager`：基于稳定 ID 的 JSON 本地存档
+- Cinemachine：实现相机跟随、边界约束和相机效果
+
+## 核心流程
 
 ```text
-Input System
+输入系统
     |
     v
 PlayerController ----> Character ----> PlayerStateBar
     |                      |
     |                      +----------> ISaveable / DataManager
     v
-Animator / Attack hitbox
+Animator / Attack Hitbox
 
 TeleportPoint --SceneLoadEventSO--> SceneLoader
                                       |
-                                      +--> Addressables additive scene load
-                                      +--> FadeCanvas
-                                      +--> CameraControl
-                                      +--> UIManager
+                                      +--> Addressables 异步加载场景
+                                      +--> FadeCanvas 淡入淡出
+                                      +--> CameraControl 更新相机边界
+                                      +--> UIManager 更新界面
 
-Gameplay systems --ScriptableObject event channels--> AudioManager / UIManager
+游戏系统 --ScriptableObject 事件通道--> AudioManager / UIManager
 ```
 
-## Technical highlights
+## 项目目录
 
-The project was built from an empty Unity project while learning the relevant systems. Public tutorials and documentation were used as learning references; the gameplay integration, scene setup, save-data extensions, mobile input support and debugging were completed and adapted independently.
+- `Assets/Scenes`：初始化场景、菜单场景和游戏关卡
+- `Assets/Scripts`：玩家、敌人、UI、音频、存档和场景管理代码
+- `Assets/Prefabs`：玩家、敌人及交互物预制体
+- `Assets/Data SO`：事件通道、场景数据和其他 ScriptableObject 数据
+- `Packages`：Unity Package Manager 依赖
+- `ProjectSettings`：Unity 项目设置
 
-## How to run
+## 运行项目
 
-1. Open the project with Unity `2022.3.62f3`.
-2. Open `Assets/Scenes/Initialization.unity`.
-3. Press Play, or build the Windows Standalone target.
+1. 使用 Unity `2022.3.62f3` 打开本项目。
+2. 打开 `Assets/Scenes/Initialization.unity`。
+3. 点击 Play 运行，或者在 Unity 中重新构建 Windows Standalone 包。
 
-## Controls
+项目仓库没有上传 Unity 自动生成的 `Library`、`Temp`、`Logs`、`UserSettings` 和构建缓存；首次打开项目时，Unity 会根据 `Packages` 和项目设置重新生成这些文件。
 
-- Move: keyboard/gamepad movement input
-- Jump: jump action
-- Attack: attack action
-- Confirm: interact with chests, save points and teleport points
-- Pause: settings button in the persistent UI
+## 操作方式
 
-## Third-party assets
+- 移动：A/D 或方向键
+- 跳跃：Space 或 W
+- 攻击：J
+- 交互/确认：E
+- 暂停：游戏界面中的设置按钮
 
-The project uses third-party pixel-art, audio, DOTween and Unity package assets. Their original licenses are retained in the corresponding asset directories. Gameplay code and system integration are the author's work.
+## 第三方资源
 
-## Improvement checklist
+项目使用了第三方像素素材、音频、DOTween 和 Unity Package 资源。对应资源目录中的原始授权或说明文件已保留。游戏玩法代码、系统整合、场景搭建和项目配置为本项目内容。
 
-- Add automated PlayMode tests for scene transitions and save/load round trips.
-- Record representative Profiler data on the target build device.
-- Consider splitting runtime scripts into separate assembly definitions as the project grows.
+## 后续改进方向
+
+- 为场景切换和存档读写增加自动化 PlayMode 测试
+- 使用 Unity Profiler 记录并分析目标设备上的性能数据
+- 随项目规模增长，将运行时代码拆分为更清晰的程序集
