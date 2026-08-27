@@ -26,7 +26,6 @@
 - 本地存档与读档，保存场景、位置、血量、能量和交互物状态
 - 键盘、手柄及移动端输入支持
 - Cinemachine 相机跟随、场景边界限制和相机震动效果
-
 ## 技术实现
 
 - Unity 2022.3.62f3 / C#
@@ -93,7 +92,6 @@ TeleportPoint --SceneLoadEventSO--> SceneLoader
 ## 其他作品
 
 我还参加过腾讯光子工作室群《VALORANT》AIGC 创作训练营，完成作品《当你拥有一个硬核奶妈》，并获得潜力奖。作品视频：[抖音](https://v.douyin.com/pX6WkPrrYMU/)。该作品与本 Unity 游戏项目相互独立。
-
 ## 后续改进方向
 
 - 为场景切换和存档读写增加自动化 PlayMode 测试
